@@ -1,0 +1,59 @@
+split_value_to_evaluate: null
+max_control_cells_per_covariate: 1000
+allow_unseen_perturbations: true
+
+evaluation_pipelines:
+  - aggregation: average
+    metric: pearson
+    rank: true
+  - aggregation: average
+    metric: r2_score
+    rank: true
+  - aggregation: average
+    metric: mse
+    rank: true
+  - aggregation: average
+    metric: rmse
+    rank: true
+  - aggregation: average
+    metric: mae
+    rank: true
+  - aggregation: average
+    metric: cosine
+    rank: true
+  - aggregation: logfc
+    metric: pearson
+    rank: true
+  - aggregation: logfc
+    metric: r2_score
+    rank: true
+  - aggregation: logfc
+    metric: mse
+    rank: true
+  - aggregation: logfc
+    metric: rmse
+    rank: true
+  - aggregation: logfc
+    metric: mae
+    rank: true
+  - aggregation: logfc
+    metric: cosine
+    rank: true
+
+# Scanpy DEG rankings are saved as external CSV artifacts under
+# ${save_dir}/deg/
+deg_evaluation:
+  enabled: true
+  sample_key: replicate
+  groupby: [cell_type]
+  raw_counts_layer: counts
+  # Generated once from the original, unsplit AnnData before model evaluation.
+  padj_threshold: 0.05
+  log2fc_threshold: 0.5
+  n_genes: 100
+  top_ns: [10, 50, 100]
+
+save_evaluation: true
+save_dir: "${paths.output_dir}/evaluation/"
+chunk_size: 20
+print_summary: true

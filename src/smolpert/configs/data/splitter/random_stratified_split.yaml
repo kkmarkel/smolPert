@@ -1,0 +1,12 @@
+# @package data.splitter
+# Random stratified split: 80% train, 10% val, 10% test
+# Stratification preserves cell-level label proportions (by cell_type + perturbation)
+# Condition pairs can appear in multiple splits - evaluates in-distribution performance
+task: random_stratified
+splitter_seed: 42
+covariate_keys: [cell_type, perturbation]
+train_fraction: 0.8
+val_fraction: 0.1
+train_control_fraction: 0.8
+save: true
+output_path: ${paths.data_dir}/splits/

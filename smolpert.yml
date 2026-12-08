@@ -1,0 +1,37 @@
+name: smolpert
+channels:
+  - nvidia
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - scanpy
+  - hydra-core
+  - numpy
+  - pandas
+  - scipy
+  - anndata
+  - scvi-tools
+  - pytorch-cuda
+  - lightning
+  - omegaconf
+  - scikit-learn
+  - scikit-misc
+  - transformers=4.57.6
+  - rdkit
+  - torchmetrics
+  - ipykernel
+  - gcsfs
+  - graphviz
+  - jupytext
+  - nbconvert
+  - adjusttext
+  - tensorboard
+  - pubchempy
+  - uv
+  - pip
+  - pytest
+  - hydra-colorlog==1.2.0
+  - pip:
+      - pydeseq2

@@ -1,0 +1,6 @@
+defaults:
+  - default
+  - _self_
+
+plugins:
+  - _target_: smolpert.modelcore.checkpoint_io.AtomicLocalCheckpointIO

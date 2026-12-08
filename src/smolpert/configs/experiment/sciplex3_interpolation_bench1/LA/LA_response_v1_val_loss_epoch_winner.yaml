@@ -1,0 +1,30 @@
+# @package _global_
+# HPO provenance: RUN81, 24/24 complete; response_v1 objective 0.08996353546778361.
+# ID40 seed-42 compound-disjoint split; NPZ SHA-256 295abf40dbe9edaec47844db1c473d9f0030dbac5717e29c1c3e23fe3646acf5.
+
+defaults:
+  - /data/splitter: sciplex3_holdout_perturbation_disjoint
+  - override /data: sciplex3_10umol_24h_hvg_clean
+  - override /data/evaluation: benchmark_full
+  - override /model: latent_additive
+  - override /data/transform: molformer_pipeline
+seed: 42
+test: true
+validation_response_evaluation: false
+trainer: {min_epochs: 5, max_epochs: 500, precision: 16-mixed}
+callbacks:
+  early_stopping: {monitor: val_loss, patience: 50}
+  model_checkpoint: {monitor: val_loss}
+data: {batch_size: 4000, add_controls: true, num_workers: 0}
+model:
+  _target_: smolpert.modelcore.models.LatentAdditive
+  output_space: genes
+  lr: 3.972365039072768e-05
+  wd: 2.2552720886537883e-08
+  n_layers: 1
+  encoder_width: 2304
+  latent_dim: 64
+  softplus_output: true
+  inject_covariates_encoder: true
+  inject_covariates_decoder: true
+  dropout: 0.3

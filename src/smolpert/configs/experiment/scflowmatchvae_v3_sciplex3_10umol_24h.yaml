@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - override /model: scflowmatchvae_v3
+  - override /data: sciplex3_10umol_24h_hvg_population
+  - override /trainer: default
+  - _self_
+
+
+seed: 42
+train: true
+test: true
+data:
+  split_path: ${paths.data_dir}/splits/sciplex3_10umol_24h_hvg_clean_sciplex3_holdout_perturbation_disjoint_42.npz
+trainer:
+  precision: 32-true
+  gradient_clip_val: 10.0
+v3:
+  device: cuda:0
+  patience: 20
+  stages:
+    autoencoder:
+      max_epochs: 100
+    flow:
+      max_epochs: 200
+  evaluation:
+    split: test
+    max_cells: 512
+    save_predictions: false

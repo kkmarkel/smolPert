@@ -1,0 +1,40 @@
+# @package _global_
+# HPO provenance: RUN76, 24/24 complete; response_v1 objective 0.08902368942896526.
+# ID40 seed-42 compound-disjoint split; NPZ SHA-256 295abf40dbe9edaec47844db1c473d9f0030dbac5717e29c1c3e23fe3646acf5.
+
+defaults:
+  - /data/splitter: sciplex3_holdout_perturbation_disjoint
+  - override /data: sciplex3_10umol_24h_hvg_clean
+  - override /data/evaluation: benchmark_full
+  - override /model: scflowmatchvae
+  - override /data/transform: molformer_pipeline
+seed: 42
+test: true
+validation_response_evaluation: false
+trainer: {min_epochs: 5, max_epochs: 500, precision: 16-mixed}
+callbacks:
+  early_stopping: {monitor: val_loss, patience: 50}
+  model_checkpoint: {monitor: val_loss}
+data: {batch_size: 4000, add_controls: true, num_workers: 0}
+model:
+  _target_: smolpert.modelcore.models.scFlowMatchVAE
+  output_space: genes
+  lr: 0.0002726548954094921
+  wd: 1.5049885720818215e-05
+  reconstruction_loss: gaussian
+  encoder: VAE
+  lambda_kl: 0.25
+  lambda_flow: 2.0
+  library_size_mode: observed
+  latent_dim: 64
+  hidden_dims_enc: [1024, 512]
+  hidden_dims_dec: [512, 1024]
+  flow_hidden_dims: [512, 512]
+  flow_time_embed_dim: 64
+  num_flow_steps: 16
+  flow_dropout: 0.4
+  flow_solver: heun
+  flow_start: gaussian
+  flow_noise_scale: 1.0
+  n_layers_pert_emb: 2
+  n_hidden_pert_emb: 512

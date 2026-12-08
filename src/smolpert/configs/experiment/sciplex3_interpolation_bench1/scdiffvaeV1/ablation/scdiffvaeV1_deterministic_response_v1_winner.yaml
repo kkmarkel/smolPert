@@ -1,0 +1,48 @@
+# @package _global_
+# Full-budget fixed configuration; HPO response-objective winner: trial 13, objective 0.06697629847643052.
+# Source: scdiffvaev1_response_v1_sciplex3_random_stratified.
+
+defaults:
+  - /data/splitter: random_stratified_split
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: scdiffvaeV1
+  - override /data/transform: molformer_pipeline
+
+seed: 42
+train_run_name: scdiffvaeV1_sciplex3_10umol_24h_hvg_molformer_random_stratified_response_v1_winner
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: true
+  num_workers: 8
+
+model:
+  _target_: smolpert.modelcore.models.scDiffVAEV1
+  output_space: genes
+  lr: 0.0003976315817739663
+  wd: 7.569575609349113e-07
+  reconstruction_loss: gaussian
+  encoder: deterministic
+  use_attention: true
+  latent_combination: additive_sum
+  diffusion_enabled: true
+  diffusion_loss: epsilon
+  diffusion_model: mlp
+  lambda_kl: 0.32520223121346736
+  lambda_diff: 0.1024333092056175
+  library_size_mode: observed
+  latent_dim: 192
+  hidden_dims_enc: [2304]
+  hidden_dims_dec: [2304]
+  num_diffusion_steps: 4
+  diffusion_dropout: 0.0
+  attention_embed_dim: 128
+  num_heads: 4
+  drug_sparsity_weight: 2621.3333751927075
+  n_layers_pert_emb: 2
+  n_hidden_pert_emb: 512

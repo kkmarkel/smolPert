@@ -1,0 +1,25 @@
+# @package _global_
+# ChemCPA OOD identities on the SciPlex3 10 uM / 24 h subset.
+# This is not ChemCPA's full multi-dose split protocol.
+
+defaults:
+  - /data/splitter: heldout_perturbations_chemcpa
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: biolord
+  - override /data/transform: molformer_pipeline
+  - override /data/evaluation: benchmark_full
+
+seed: 42
+train_run_name: biolord_sciplex3_10umol_24h_hvg_molformer_chemcpa_ood
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: false
+  num_workers: 0
+  splitter:
+    regenerate_on_mismatch: false

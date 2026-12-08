@@ -1,0 +1,15 @@
+# @package _global_
+
+# to execute this experiment run:
+# python predict.py experiment=predict_biolord_sciplex3
+# or
+# predict experiment=predict_biolord_sciplex3
+
+defaults:
+  - override /model: biolord
+  - override /data: sciplex3
+
+# Set ckpt_path=/path/to/model.ckpt when running this profile.
+ckpt_path: ???
+prediction_dataframe_path: ${paths.data_dir}/sciplex3_prediction_dataframe.csv
+inference_dataset_path: ${paths.data_dir}/Wu_2021_curated_luminal_epithelial.h5ad

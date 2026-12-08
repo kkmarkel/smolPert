@@ -1,0 +1,34 @@
+# @package _global_
+# Exploratory BioLORD configuration from the lowest val_loss trial in
+# biolord_optuna_sciplex3_random_stratified: trial 17 (val_loss=82.3313980102539).
+
+defaults:
+  - /data/splitter: random_stratified_split
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: biolord
+  - override /data/transform: molformer_pipeline
+
+seed: 42
+train_run_name: biolord_sciplex3_10umol_24h_hvg_molformer_random_stratified_val_loss_hpo_winner
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: false
+  num_workers: 0
+
+model:
+  _target_: smolpert.modelcore.models.Biolord
+  output_space: genes
+  lr: 0.00022395823076561613
+  wd: 1.612587786646136e-05
+  penalty_weight: 254.71527142059767
+  n_layers: 1
+  encoder_width: 5376
+  latent_dim: 512
+  softplus_output: true
+  dropout: 0.2

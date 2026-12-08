@@ -1,0 +1,39 @@
+# @package _global_
+# HPO provenance: RUN69, trial 20, response_v1=0.21473223964373273.
+# HPO split: seed-42 sciplex3_holdout_perturbation_disjoint (cell_type, batch), NPZ SHA-256 295abf40dbe9edaec47844db1c473d9f0030dbac5717e29c1c3e23fe3646acf5.
+# HPO study: biolord_response_v1; val_loss selects the checkpoint/epoch within the response_v1-winning trial.
+# Downstream fixed full-budget run: RUN85.
+
+defaults:
+  - /data/splitter: sciplex3_holdout_perturbation_disjoint
+  - override /data: sciplex3_10umol_24h_hvg_clean
+  - override /data/evaluation: benchmark_full
+  - override /model: biolord
+  - override /data/transform: molformer
+
+seed: 42
+train_run_name: id40_biolord_molformer_response_v1_val_loss_epoch_winner
+test: true
+validation_response_evaluation: false
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: false
+  num_workers: 0
+
+model:
+  _target_: smolpert.modelcore.models.Biolord
+  output_space: genes
+  lr: 0.0018346678052826061
+  wd: 3.6119174037327025e-08
+  penalty_weight: 19723.75149869766
+  n_layers: 3
+  encoder_width: 1280
+  latent_dim: 512
+  softplus_output: true
+  dropout: 0.2

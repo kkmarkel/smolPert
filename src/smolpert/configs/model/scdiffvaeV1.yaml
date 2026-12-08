@@ -1,0 +1,32 @@
+_target_: smolpert.modelcore.models.scDiffVAEV1
+output_space: genes
+
+## Optimizer params
+lr: 6.72106935566634e-05
+wd: 7.90200208844498e-09
+
+## Model params
+reconstruction_loss: gaussian
+encoder: VAE
+use_attention: true
+latent_combination: additive_sum
+diffusion_enabled: true
+diffusion_loss: epsilon
+diffusion_model: mlp
+lambda_kl: 1.0
+lambda_diff: 1.0
+library_size_mode: observed
+latent_dim: 32
+hidden_dims_enc:
+  - 1024
+  - 512
+hidden_dims_dec:
+  - 512
+  - 1024
+num_diffusion_steps: 4
+diffusion_dropout: 0.1
+attention_embed_dim: 128
+num_heads: 4
+drug_sparsity_weight: 0.0001
+n_layers_pert_emb: 2
+n_hidden_pert_emb: 128

@@ -1,0 +1,41 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=biolord_sciplex3
+# or
+# train experiment=biolord_sciplex3
+
+defaults:
+  - /data/splitter: holdout_partial_cell_types 
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: biolord
+  - override /data/transform: selformer_pipeline
+
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+
+seed: 42
+
+paths:
+  data_dir: ./smolpert_data/
+
+trainer:
+  min_epochs: 5
+  max_epochs: 5
+  precision: 16-mixed
+
+data:
+  datapath: ${paths.data_dir}/sciplex3_10umol_24h_hvg/sciplex3_10umol_24h_hvg.h5ad
+  batch_size: 4000
+  add_controls: False
+
+model:
+  dropout: 0.4
+  encoder_width: 2304
+  latent_dim: 512
+  lr: 0.00016701245023478605
+  wd: 0.00046077468143989676
+  n_layers: 1
+  penalty_weight: 2621.3333751927075

@@ -1,0 +1,16 @@
+# @package data.splitter
+task: holdout_specific_perturbations
+splitter_seed: 42
+covariate_keys: [cell_type]
+val_fraction: 0.1
+train_control_fraction: 0.8
+heldout_perturbations:
+  - Panobinostat
+  - Belinostat
+  - Tacedinaline
+  - Abexinostat
+  - Entinostat
+  - Givinostat
+
+save: true
+output_path: ${paths.data_dir}/splits/

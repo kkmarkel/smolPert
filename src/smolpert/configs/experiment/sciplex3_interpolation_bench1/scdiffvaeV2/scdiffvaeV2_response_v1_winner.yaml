@@ -1,0 +1,49 @@
+# @package _global_
+# Validation-only response-objective winner: trial 14, objective 0.07668103301592843.
+# Source study: scdiffvaev2_response_v1_sciplex3_random_stratified.
+
+defaults:
+  - /data/splitter: random_stratified_split
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: scdiffvaeV2
+  - override /data/transform: molformer_pipeline
+
+seed: 42
+train_run_name: scdiffvaeV2_sciplex3_10umol_24h_hvg_molformer_random_stratified_response_v1_winner
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: true
+
+
+model:
+  _target_: smolpert.modelcore.models.scDiffVAEV2
+  output_space: genes
+  lr: 0.000758671029908461
+  wd: 0.0002310556402938396
+  reconstruction_loss: gaussian
+  encoder: VAE
+  use_attention: true
+  latent_combination: additive_sum
+  diffusion_enabled: true
+  diffusion_loss: v
+  diffusion_model: mlp
+  lambda_kl: 0.2418250413743075
+  lambda_diff: 7.925855583430776
+  library_size_mode: observed
+  latent_dim: 128
+  hidden_dims_enc:
+    - 2304
+  hidden_dims_dec:
+    - 2304
+  num_diffusion_steps: 100
+  diffusion_dropout: 0.3
+  attention_embed_dim: 128
+  num_heads: 4
+  n_layers_pert_emb: 1
+  n_hidden_pert_emb: 128

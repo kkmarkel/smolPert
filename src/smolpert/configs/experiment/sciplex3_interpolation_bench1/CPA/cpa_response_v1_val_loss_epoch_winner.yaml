@@ -1,0 +1,42 @@
+# @package _global_
+# HPO provenance: RUN79, 24/24 complete; response_v1 objective 0.08415991429377485.
+# ID40 seed-42 compound-disjoint split; NPZ SHA-256 295abf40dbe9edaec47844db1c473d9f0030dbac5717e29c1c3e23fe3646acf5.
+
+defaults:
+  - /data/splitter: sciplex3_holdout_perturbation_disjoint
+  - override /data: sciplex3_10umol_24h_hvg_clean
+  - override /data/evaluation: benchmark_full
+  - override /model: cpa
+  - override /data/transform: molformer_pipeline
+seed: 42
+test: true
+validation_response_evaluation: false
+trainer: {min_epochs: 5, max_epochs: 500, precision: 16-mixed}
+callbacks:
+  early_stopping: {monitor: val_loss, patience: 50}
+  model_checkpoint: {monitor: val_loss}
+data: {batch_size: 4000, add_controls: true, num_workers: 0}
+model:
+  _target_: smolpert.modelcore.models.CPA
+  output_space: genes
+  latent_dim: 128
+  hidden_dim: 5376
+  n_layers_encoder: 3
+  n_layers_decoder: 3
+  n_hidden_pert_emb: 128
+  n_layers_pert_emb: 1
+  n_layers_covar_emb: 1
+  variational: true
+  adv_classifier_n_layers: 3
+  adv_classifier_hidden_dim: 128
+  lr: 0.00047697918639730844
+  wd: 0.0002083657240777392
+  dropout_rate_encoder: 0.1
+  dropout_rate_decoder: 0.4
+  kl_weight: 7.021464323290884
+  adv_weight: 0.13126940424698413
+  penalty_weight: 1.1893314233239356
+  adv_steps: 10
+  n_warmup_epochs: 5
+  softplus_output: false
+  elementwise_affine: false

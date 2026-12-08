@@ -1,0 +1,72 @@
+# @package _global_
+# V3-specific validation-only HPO: selects population-model parameters, not final benchmark metrics.
+# Split: refreshed SciPlex3 10 uM / 24 h, seed-42 compound-disjoint train/val/test cache.
+# Representation: MolFormer; chemistry is resolved from drug_metadata_2.0.tsv.
+# Trial budget: 8-60 epochs per stage, patience 12; 24 serial trials; test=false.
+# The fixed winner must receive a separate full-budget fit and held-out evaluation.
+
+defaults:
+  - override /model: scflowmatchvae_v3
+  - override /data: sciplex3_10umol_24h_hvg_population
+  - override /trainer: default
+  - override /logger: csv
+  - override /hydra/sweeper: optuna
+  - override /hpo_settings: default
+  - _self_
+
+seed: 42
+train: true
+test: false
+data:
+  split_path: ${paths.data_dir}/splits/sciplex3_10umol_24h_hvg_clean_sciplex3_holdout_perturbation_disjoint_42.npz
+
+v3:
+  device: cuda
+  patience: 12
+  stages:
+    autoencoder:
+      max_epochs: 60
+    flow:
+      max_epochs: 60
+  evaluation:
+    split: val
+    max_cells: 512
+    save_predictions: false
+
+trainer:
+  precision: 32-true
+  gradient_clip_val: 10.0
+
+metrics_to_optimize:
+  v3_flow_val_loss: 1.0
+
+objective_contract:
+  name: scflowmatchvae_v3_flow_val_loss
+  test: false
+  validation_split: val
+  selection_metric: flow_val_loss
+  stage_order: [autoencoder, flow]
+  autoencoder_best_checkpoint_reloaded_before_flow: true
+  v3_native_checkpoint_family: smolpert.population.v3
+  objective_formula: flow_val_loss
+  metrics_to_optimize: ${metrics_to_optimize}
+
+hydra:
+  sweeper:
+    direction: minimize
+    study_name: scflowmatchvae_v3_flow_val_loss
+    storage: sqlite:///${hpo_run_dir}/optuna.db
+    n_trials: 24
+    sampler:
+      seed: 42
+      n_startup_trials: 8
+      multivariate: true
+      warn_independent_sampling: false
+    params:
+      model.lr: tag(log, interval(5.0e-6, 1.0e-3))
+      model.wd: tag(log, interval(1.0e-8, 1.0e-3))
+      model.latent_dim: choice(32, 64, 128, 192, 256)
+      model.hidden_dim: choice(128, 256, 512)
+      model.attention_heads: choice(2, 4, 8)
+      model.beta_kl: choice(0.001, 0.003, 0.01, 0.03, 0.1)
+      model.num_flow_steps: choice(8, 16, 32, 64)

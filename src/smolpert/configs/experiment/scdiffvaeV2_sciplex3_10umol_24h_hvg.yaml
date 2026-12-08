@@ -1,0 +1,45 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=biolord_sciplex3
+# or
+# train experiment=biolord_sciplex3
+
+defaults:
+  - /data/splitter: random_stratified_split  
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: scdiffvaeV2
+  - override /data/transform: selformer_pipeline
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+
+seed: 42
+
+paths:
+  data_dir: ../smolpert_data/
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: True
+  covariate_keys: [cell_type]
+  num_workers: 20
+  num_val_workers: 20
+  num_test_workers: 20
+
+model:
+  latent_dim: 512
+  hidden_dims_enc:
+    - 2304
+  hidden_dims_dec:
+    - 2304
+  diffusion_dropout: 0.4
+  lr: 1e-5
+  wd: 1e-8
+  n_layers_pert_emb: 1

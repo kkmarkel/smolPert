@@ -1,0 +1,12 @@
+_target_: smolpert.modelcore.models.scflowmatchvaeV3.scFlowMatchVAEV3
+
+# Optimizer params
+lr: 1.0e-4
+wd: 1.0e-5
+
+latent_dim: 64
+hidden_dim: 256
+attention_heads: 4
+beta_kl: 0.01
+num_flow_steps: 32
+target_sum: 10000.0

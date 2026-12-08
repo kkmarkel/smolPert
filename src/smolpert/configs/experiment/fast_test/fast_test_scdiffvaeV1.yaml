@@ -1,0 +1,40 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=biolord_sciplex3
+# or
+# train experiment=biolord_sciplex3
+
+defaults:
+  - /data/splitter: holdout_partial_cell_types
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: scdiffvaeV1
+  - override /data/transform: selformer_pipeline
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+
+seed: 42
+
+trainer:
+  min_epochs: 3
+  max_epochs: 3
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: False
+
+model:
+  # Phase 2 scDiffVAEV1 spec controls are inherited from /model: scdiffvaeV1.
+  latent_dim: 512
+  hidden_dims_enc:
+    - 2304
+  hidden_dims_dec:
+    - 2304
+  diffusion_dropout: 0.4
+  lr: 0.00016701245023478605
+  wd: 0.00046077468143989676
+  n_layers_pert_emb: 1
+  drug_sparsity_weight: 2621.3333751927075

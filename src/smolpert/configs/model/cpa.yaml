@@ -1,0 +1,29 @@
+_target_: smolpert.modelcore.models.CPA
+output_space: genes
+
+latent_dim: 128 
+hidden_dim: 256 
+n_layers_encoder: 3
+n_layers_decoder: 3
+n_hidden_pert_emb: 128
+n_layers_pert_emb: 2
+n_layers_covar_emb: 1
+
+variational: True
+
+adv_classifier_n_layers: 2
+adv_classifier_hidden_dim: 128
+
+lr: 1e-3
+wd: 1e-8
+
+dropout_rate_encoder: 0.0
+dropout_rate_decoder: 0.0
+kl_weight: 1.0
+adv_weight: 1.0
+penalty_weight: 10.0
+adv_steps: 7
+n_warmup_epochs: 5
+
+softplus_output: False
+elementwise_affine: False

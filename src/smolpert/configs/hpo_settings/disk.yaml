@@ -1,0 +1,9 @@
+# @package _global_
+
+defaults:
+  - default
+
+callbacks:
+  model_checkpoint:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    dirpath: ${hydra:runtime.output_dir}/checkpoints

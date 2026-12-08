@@ -1,0 +1,9 @@
+# Five independent trial processes; GPU slot admission belongs to the caller.
+defaults:
+  - joblib
+  - _self_
+n_jobs: 5
+backend: loky
+prefer: processes
+batch_size: 1
+pre_dispatch: 5

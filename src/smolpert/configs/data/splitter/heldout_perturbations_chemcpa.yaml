@@ -1,0 +1,21 @@
+# @package data.splitter
+# ChemCPA split_ood_finetuning identities.
+# Split sequence:
+# 1. Mark every treated cell for heldout_perturbations as test-only.
+# 2. Split all remaining treated cells into train/validation, stratified by
+#    (cell_type, perturbation), with val_fraction assigned to validation.
+# 3. Split control cells by cell type: 80% to train, 10% to validation, and
+#    10% to test.
+task: holdout_specific_perturbations
+cache_name: chemcpa_ood
+splitter_seed: 42
+# Cell type is the splitter covariate; perturbation is supplied separately by
+# perturbation_key and combined with cell type for the treated train/val strata.
+covariate_keys: [cell_type]
+val_fraction: 0.1
+train_control_fraction: 0.8
+control_test_fraction: 0.1
+stratify_controls_by_covariate: true
+heldout_perturbations: [Dacinostat, CUDC-907, Givinostat, CUDC-101, Pirarubicin, Hesperadin, Tanespimycin, Trametinib, Raltitrexed]
+save: true
+output_path: ${paths.data_dir}/splits/

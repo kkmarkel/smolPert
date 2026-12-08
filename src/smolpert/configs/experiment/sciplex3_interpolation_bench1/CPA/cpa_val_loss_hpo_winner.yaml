@@ -1,0 +1,47 @@
+# @package _global_
+# Exploratory CPA configuration from the lowest val_loss trial in
+# cpa_optuna_sciplex3_random_stratified: trial 18 (val_loss=675.4463500976562).
+
+defaults:
+  - /data/splitter: random_stratified_split
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: cpa
+  - override /data/transform: molformer_pipeline
+
+seed: 42
+train_run_name: cpa_sciplex3_10umol_24h_hvg_molformer_random_stratified_val_loss_hpo_winner
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  num_workers: 8
+  add_controls: false
+
+model:
+  _target_: smolpert.modelcore.models.CPA
+  output_space: genes
+  latent_dim: 256
+  hidden_dim: 1280
+  n_layers_encoder: 3
+  n_layers_decoder: 3
+  n_hidden_pert_emb: 128
+  n_layers_pert_emb: 3
+  n_layers_covar_emb: 1
+  variational: true
+  adv_classifier_n_layers: 3
+  adv_classifier_hidden_dim: 256
+  lr: 5.992966599123036e-05
+  wd: 5.044591172988045e-05
+  dropout_rate_encoder: 0.6
+  dropout_rate_decoder: 0.0
+  kl_weight: 2.12569545032105
+  adv_weight: 19.67792145833339
+  penalty_weight: 0.6871135805024465
+  adv_steps: 2
+  n_warmup_epochs: 5
+  softplus_output: false
+  elementwise_affine: false

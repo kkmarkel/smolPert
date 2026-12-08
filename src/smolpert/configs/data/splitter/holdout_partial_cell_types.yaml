@@ -1,0 +1,23 @@
+# @package data.splitter
+# SciPlex3 partial cellular-context-transfer benchmark.
+# A549 is the partially unseen target context; its perturbed cells are split
+# randomly, while all other cell_type × perturbation profiles are stratified.
+task: sciplex3_partial_cell_type_holdout
+cache_name: sciplex3_partial_cell_type_holdout_a549
+splitter_seed: 42
+covariate_keys: [cell_type]
+target_cell_type: A549
+
+# A549: 10% OOD test, then 1/9 of the remaining cells to validation,
+# yielding 80% train / 10% validation / 10% test overall.
+target_test_fraction: 0.1
+target_val_fraction: 0.1111111111111111
+
+# All non-A549 perturbed cells, stratified by cell_type × perturbation.
+other_train_fraction: 0.8
+other_val_fraction: 0.1
+
+# Controls are split independently: 80% train, 10% validation, 10% test.
+train_control_fraction: 0.8
+save: true
+output_path: ${paths.data_dir}/splits/

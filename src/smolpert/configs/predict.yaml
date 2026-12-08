@@ -1,0 +1,55 @@
+# @package _global_
+
+# specify here default configuration
+# order of defaults determines the order in which configs override each other
+defaults:
+  - _self_
+  - data: null
+  - model: null
+  - trainer: default
+  - paths: default
+  - hydra: default
+  
+  # experiment configs allow for version control of specific hyperparameters
+  # e.g. best hyperparameters for given model and datamodule
+  - experiment: null
+
+# Checkpoint recovery fills either null section; selected CLI config groups keep precedence.
+data: null
+model: null
+
+# Provide checkpoint path to pretrained model
+ckpt_path: ???
+
+# Path to inference dataset (.h5ad)
+inference_dataset_path: null
+
+# task name, determines output directory path
+task_name: "predict"
+
+
+# shared Hydra log suffix knob; null preserves timestamp-only predict directories
+train_run_name: null
+
+# Path to prediction dataframe (generate with notebooks/demos/generate_prediction_dataframe)
+prediction_dataframe_path: ???
+
+# seed for random number generators in pytorch, numpy and python.random
+seed: null
+
+# Path to save predictions
+output_path: "${paths.output_dir}/predictions/"
+
+# Prediction metadata behavior overrides.
+predict_metadata:
+  use_all_cells: false
+
+# Prediction artifact writing controls. Batches are staged on disk and merged once.
+# Zarr is the default; set format: h5ad for a single H5AD output.
+output:
+  format: zarr
+  chunked_output: false
+  combined_filename: predictions
+
+# Number of perturbations to generate in memory at once
+chunk_size: 50

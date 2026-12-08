@@ -1,0 +1,39 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=fast_test_scflowmatchvae
+# or
+# train experiment=fast_test_scflowmatchvae
+
+defaults:
+  - /data/splitter: holdout_partial_cell_types
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: scflowmatchvae
+  - override /data/transform: selformer_pipeline
+
+seed: 42
+hpo_experiment_id: fast_test
+
+trainer:
+  min_epochs: 3
+  max_epochs: 3
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: true
+
+model:
+  latent_dim: 512
+  hidden_dims_enc:
+    - 2304
+  hidden_dims_dec:
+    - 2304
+  flow_hidden_dims:
+    - 1024
+    - 1024
+  flow_dropout: 0.4
+  num_flow_steps: 12
+  lr: 0.00016701245023478605
+  wd: 0.00046077468143989676
+  n_layers_pert_emb: 1

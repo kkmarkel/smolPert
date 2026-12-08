@@ -1,0 +1,14 @@
+# @package _global_
+# Requires an explicit prepared input and scientific splitter; no data is generated.
+defaults:
+  - override /data: pseudobulk_dose
+  - override /model: scflowmatchvae
+  - override /trainer: atomic_local
+
+seed: 42
+test: false
+train_run_name: scfmvae-maccs-dose-film
+model:
+  dose_film: true
+  dose_film_hidden_dim: 32
+  dose_reference_nm: 1.0

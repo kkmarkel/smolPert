@@ -1,0 +1,18 @@
+# @package _global_
+
+defaults:
+  - override /model: scflowmatchvae_v3
+  - override /data: sciplex3_10umol_24h_hvg_population
+  - override /trainer: default
+  - _self_
+
+
+seed: 42
+ckpt_path: ???
+output_path: ${paths.output_dir}/v3_predictions
+v3:
+  controls: ???
+  requests: ???
+  device: cpu
+  n_cells: 1000
+  batch_size: 128

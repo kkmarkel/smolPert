@@ -1,0 +1,36 @@
+# @package _global_
+# Full-budget fixed configuration selected by RUN55, trial 14 (val_loss=78.69738006591797).
+# Source: id34_sciplex3_chemcpa_ood_scflowmatchvae_molformer_val_loss_hpo.
+
+defaults:
+  - /data/splitter: heldout_perturbations_chemcpa
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: scflowmatchvae
+  - override /data/transform: molformer_pipeline
+  - override /data/evaluation: benchmark_full
+
+seed: 42
+train_run_name: id44_scflowmatchvae_molformer_chemcpa_ood_val_loss_winner
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: true
+  num_workers: 0
+  splitter:
+    regenerate_on_mismatch: false
+
+model:
+  lr: 0.0004564758608243367
+  wd: 4.121505665696229e-06
+  latent_dim: 64
+  flow_dropout: 0.2
+  num_flow_steps: 16
+  n_layers_pert_emb: 3
+  n_hidden_pert_emb: 512
+  lambda_kl: 1.0
+  lambda_flow: 1.0

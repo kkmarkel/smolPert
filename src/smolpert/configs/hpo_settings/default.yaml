@@ -1,0 +1,30 @@
+# @package _global_
+
+# One self-contained directory and in-memory checkpoint per HPO invocation.
+defaults:
+  - override /hydra/launcher: hpo_joblib
+  - _self_
+hpo_run_dir: ${paths.log_dir}/hpo/${now:%Y-%m-%d}_${now:%H-%M-%S}_${train_run_name}
+
+hydra:
+  sweeper:
+    n_jobs: 5
+  sweep:
+    dir: ${hpo_run_dir}/multiruns
+    subdir: ${hydra.job.num}
+  callbacks:
+    hpo_preflight:
+      _target_: smolpert.modelcore.hpo_preflight.HPOPreflightCallback
+      storage: ${hydra.sweeper.storage}
+      study_name: ${hydra.sweeper.study_name}
+      direction: ${hydra.sweeper.direction}
+      search_space: ${hydra.sweeper.params}
+      objective_contract: ${objective_contract}
+
+callbacks:
+  model_checkpoint:
+    _target_: smolpert.modelcore.hpo_checkpoint.InMemoryModelCheckpoint
+    monitor: val_loss
+    mode: min
+    save_top_k: 1
+    save_last: false

@@ -1,0 +1,14 @@
+# @package data.splitter
+task: holdout_specific_cell_types
+splitter_seed: 42
+covariate_keys: [cell_type]
+
+heldout_cell_types:
+  - A549
+  - K562
+
+val_fraction: 0.1
+train_control_fraction: 0.8
+
+save: true
+output_path: ${paths.data_dir}/splits/

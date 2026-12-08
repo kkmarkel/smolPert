@@ -1,0 +1,40 @@
+# @package _global_
+# HPO provenance: RUN90, 24/24 complete; flow_val_loss objective 1.5609586238861084.
+# ID51 seed-42 compound-disjoint split; regenerated SciPlex3 10 uM/24 h, 15,000 HVGs.
+
+defaults:
+  - override /model: scflowmatchvae_v3
+  - override /data: sciplex3_10umol_24h_hvg_population
+  - override /trainer: default
+  - _self_
+
+seed: 42
+train: true
+test: true
+validation_response_evaluation: false
+data:
+  split_path: ${paths.data_dir}/splits/sciplex3_10umol_24h_hvg_clean_sciplex3_holdout_perturbation_disjoint_42.npz
+trainer:
+  precision: 32-true
+  gradient_clip_val: 10.0
+v3:
+  device: cuda
+  patience: 20
+  stages:
+    autoencoder:
+      max_epochs: 250
+    flow:
+      max_epochs: 250
+  evaluation:
+    split: test
+    max_cells: 512
+    save_predictions: false
+model:
+  _target_: smolpert.modelcore.models.scflowmatchvaeV3.scFlowMatchVAEV3
+  lr: 0.00020418249498958038
+  wd: 4.3187637201637274e-08
+  latent_dim: 32
+  hidden_dim: 256
+  attention_heads: 8
+  beta_kl: 0.1
+  num_flow_steps: 8

@@ -1,0 +1,43 @@
+# @package _global_
+# HPO provenance: RUN77, 24/24 complete; response_v1 objective 0.08552574355293203.
+# ID40 seed-42 compound-disjoint split; NPZ SHA-256 295abf40dbe9edaec47844db1c473d9f0030dbac5717e29c1c3e23fe3646acf5.
+
+defaults:
+  - /data/splitter: sciplex3_holdout_perturbation_disjoint
+  - override /data: sciplex3_10umol_24h_hvg_clean
+  - override /data/evaluation: benchmark_full
+  - override /model: scdiffvaeV1
+  - override /data/transform: molformer_pipeline
+seed: 42
+test: true
+validation_response_evaluation: false
+trainer: {min_epochs: 5, max_epochs: 500, precision: 16-mixed}
+callbacks:
+  early_stopping: {monitor: val_loss, patience: 50}
+  model_checkpoint: {monitor: val_loss}
+data: {batch_size: 4000, add_controls: true, num_workers: 0}
+model:
+  _target_: smolpert.modelcore.models.scDiffVAEV1
+  output_space: genes
+  lr: 0.00013722291293541666
+  wd: 1.6286012609376316e-08
+  reconstruction_loss: gaussian
+  encoder: VAE
+  use_attention: true
+  latent_combination: additive_sum
+  diffusion_enabled: true
+  diffusion_loss: epsilon
+  diffusion_model: mlp
+  lambda_kl: 1.2122329572812132
+  lambda_diff: 0.4114068877500235
+  library_size_mode: observed
+  latent_dim: 512
+  hidden_dims_enc: [1024, 512]
+  hidden_dims_dec: [512, 1024]
+  num_diffusion_steps: 4
+  diffusion_dropout: 0.0
+  attention_embed_dim: 128
+  num_heads: 4
+  drug_sparsity_weight: 0.0001
+  n_layers_pert_emb: 4
+  n_hidden_pert_emb: 128

@@ -1,0 +1,36 @@
+_target_: smolpert.modelcore.models.scFlowMatchVAE
+output_space: genes
+
+## Optimizer params
+lr: 0.0001
+wd: 1.0e-08
+
+## Model params
+reconstruction_loss: gaussian
+encoder: VAE
+lambda_kl: 1.0
+lambda_flow: 1.0
+library_size_mode: observed
+latent_dim: 32
+hidden_dims_enc:
+  - 1024
+  - 512
+hidden_dims_dec:
+  - 512
+  - 1024
+flow_hidden_dims:
+  - 512
+  - 512
+flow_time_embed_dim: 64
+num_flow_steps: 8
+flow_dropout: 0.1
+flow_solver: heun
+flow_start: gaussian
+flow_noise_scale: 1.0
+n_layers_pert_emb: 2
+n_hidden_pert_emb: 128
+
+# Continuous concentration is opt-in; old checkpoints remain dose-blind.
+dose_film: false
+dose_film_hidden_dim: 32
+dose_reference_nm: 1.0

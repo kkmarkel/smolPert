@@ -1,0 +1,10 @@
+# @package data
+# Population V3 profile for the regenerated SciPlex3 10 uM / 24 h HVG data.
+# Split selection is an experiment concern; pass data.split_path from the
+# experiment/HPO config so this profile remains reusable across split caches.
+_target_: smolpert.data.modules.V3PopulationDataModule
+data_path: ${paths.data_dir}/sciplex3_10umol_24h_hvg/sciplex3_10umol_24h_hvg.h5ad
+control_set_size: 32
+seed: ${seed}
+batch_size: 4000
+num_workers: 0

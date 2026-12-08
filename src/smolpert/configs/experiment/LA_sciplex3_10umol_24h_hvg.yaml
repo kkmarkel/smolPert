@@ -1,0 +1,43 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=biolord_sciplex3
+# or
+# train experiment=biolord_sciplex3
+
+defaults:
+  - /data/splitter: holdout_specific_perturbations  
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: latent_additive
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+seed: 42
+
+train_run_name: LA_sciplex3_hvg
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: True
+
+model:
+  _target_: smolpert.modelcore.models.LatentAdditive
+  
+  ## Optimizer params
+  lr: 6.72106935566634e-05
+  wd: 7.90200208844498e-09
+
+  ## Model params
+  n_layers: 3
+  encoder_width: 3072
+  latent_dim: 160
+  softplus_output: True
+  inject_covariates_encoder: True
+  inject_covariates_decoder: True
+  dropout: 0.1

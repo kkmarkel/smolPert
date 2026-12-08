@@ -1,0 +1,28 @@
+# @package data
+defaults:
+  - _self_
+  - transform: maccs_pipeline
+  - evaluation: default
+  - splitter: ???
+
+_target_: smolpert.data.modules.AnnDataLitModule
+datapath: ???
+perturbation_key: perturbation
+perturbation_control_value: control
+perturbation_combination_delimiter: "|"
+smiles_key: smiles
+canonicalize_perturbations: true
+# Adapt these names to the curated release; source and plate must match controls.
+covariate_keys: [cell_type, source, plate]
+dose_key: dose_nm
+dose_unit: nM
+batch_size: 128
+num_workers: 0
+batch_sample: true
+add_controls: true
+use_counts: false
+loading_mode: lazy
+evaluation:
+  allow_unseen_perturbations: true
+  deg_evaluation:
+    enabled: false

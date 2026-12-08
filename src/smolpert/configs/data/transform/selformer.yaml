@@ -1,0 +1,9 @@
+conf:
+  _target_: smolpert.data.transforms.pipelines.SingleCellPipeline
+  _partial_: true
+  perturbation_encoding: selformer
+  pert_emb_dim: 768
+dependencies:
+  perturbation_uniques: perturbation_uniques
+  covariate_uniques: covariate_uniques
+  pert_smiles_map: pert_smiles_map

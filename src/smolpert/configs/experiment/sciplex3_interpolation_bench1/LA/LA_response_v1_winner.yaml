@@ -1,0 +1,35 @@
+# @package _global_
+# Full-budget fixed configuration; HPO response-objective winner: trial 22, objective 0.027905666313854736.
+# Source: latent_additive_response_v1_sciplex3_random_stratified.
+
+defaults:
+  - /data/splitter: random_stratified_split
+  - override /data: sciplex3_10umol_24h_hvg
+  - override /model: latent_additive
+  - override /data/transform: molformer_pipeline
+
+seed: 42
+train_run_name: LA_sciplex3_10umol_24h_hvg_molformer_random_stratified_response_v1_winner
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: true
+  num_workers: 8
+
+model:
+  _target_: smolpert.modelcore.models.LatentAdditive
+  output_space: genes
+  lr: 7.261274349257564e-05
+  wd: 3.4953650486597946e-08
+  n_layers: 1
+  encoder_width: 3328
+  latent_dim: 192
+  softplus_output: true
+  inject_covariates_encoder: false
+  inject_covariates_decoder: false
+  dropout: 0.0

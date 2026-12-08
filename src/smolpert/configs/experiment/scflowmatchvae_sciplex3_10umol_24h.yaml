@@ -1,0 +1,41 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=scflowmatchvae_sciplex3_10umol_24h
+# or
+# train experiment=scflowmatchvae_sciplex3_10umol_24h
+
+defaults:
+  - /data/splitter: random_stratified_split
+  - override /data: sciplex3_10umol_24h
+  - override /model: scflowmatchvae
+  - override /data/transform: molformer_pipeline
+
+seed: 42
+hpo_experiment_id: sciplex3_10umol_24h
+
+trainer:
+  min_epochs: 5
+  max_epochs: 500
+  precision: 16-mixed
+
+data:
+  batch_size: 4000
+  add_controls: true
+
+model:
+  latent_dim: 256
+  hidden_dims_enc:
+    - 2304
+  hidden_dims_dec:
+    - 2304
+  flow_hidden_dims:
+    - 1024
+    - 1024
+  flow_dropout: 0.1
+  num_flow_steps: 8
+  lambda_flow: 0.25
+  lr: 0.000462898435850995
+  wd: 7.339433033618388e-06
+  n_hidden_pert_emb: 256
+  n_layers_pert_emb: 1

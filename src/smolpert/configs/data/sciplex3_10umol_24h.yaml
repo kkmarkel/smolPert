@@ -1,0 +1,20 @@
+defaults:
+  - transform: onehot_pipeline
+  - evaluation: default
+
+_target_: smolpert.data.modules.AnnDataLitModule
+datapath: ${paths.data_dir}/sciplex3_10umol_24h/sciplex3_10umol_24h.h5ad
+perturbation_key: perturbation
+perturbation_combination_delimiter: "|"
+perturbation_control_value: control
+smiles_key: null
+canonicalize_perturbations: true
+covariate_keys: [cell_type]
+batch_size: 4000
+num_workers: 8
+batch_sample: True
+add_controls: True
+use_counts: False
+loading_mode: lazy
+profile_loading: false
+profile_loading_batches: 1

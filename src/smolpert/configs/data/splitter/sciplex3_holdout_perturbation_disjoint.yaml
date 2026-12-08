@@ -1,0 +1,27 @@
+# @package data.splitter
+task: sciplex3_holdout_perturbation_disjoint
+cache_name: sciplex3_holdout_perturbation_disjoint
+splitter_seed: 42
+covariate_keys: [cell_type, batch]
+train_control_fraction: 0.8
+control_test_fraction: 0.1
+stratify_controls_by_covariate: true
+outer_test_perturbations:
+  - Dacinostat
+  - CUDC-907
+  - Givinostat
+  - CUDC-101
+  - Pirarubicin
+  - Hesperadin
+  - Tanespimycin
+  - Trametinib
+  - Raltitrexed
+inner_validation_perturbations:
+  - Panobinostat
+  - Belinostat
+  - Abexinostat
+  - Pracinostat
+  - Quisinostat
+  - Trichostatin
+save: true
+output_path: ${paths.data_dir}/splits/
