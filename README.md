@@ -18,6 +18,7 @@ The framework for training scRNA perturbation models.
     - [GPU Selection](#gpu-selection)
     - [Model Parameters](docs/Model_parameters.md)
 - [Use in jupyter notebooks](#use-in-jupyter-notebooks)
+- [License](#license)
 
 ## Installation
 ```bash
@@ -168,3 +169,22 @@ See [Model Parameters](docs/Model_parameters.md) for a list of all model paramet
 ```bash
 python -m ipykernel install --user --name=smolpert  # create jupyter kernel to use in notebooks
 ```
+
+## License
+
+The smolPert software pipeline as distributed in this repository is licensed
+under the GNU General Public License, version 3 or (at your option) any later
+version (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
+
+smolPert includes a modified [LatentAdditive implementation](src/smolpert/modelcore/models/latent_additive.py)
+from [PerturBench](https://github.com/altoslabs/perturbench/blob/4dd6a03c54ef348f6be6e46e21ea7f80eb2daaa2/src/perturbench/modelcore/models/latent_additive.py).
+The smolPert modifications include changes to the model configuration and
+perturbation embeddings (March 2026). The original license notice is retained.
+The [biolord](src/smolpert/modelcore/models/biolord.py) and
+[CPA](src/smolpert/modelcore/models/cpa.py) files retain their BSD-3-Clause
+copyright and license notices.
+
+This software license does not grant rights to the bundled
+[`drug_metadata_2.0.tsv`](src/smolpert/data/drug_metadata_2.0.tsv), external
+datasets, or separately distributed model weights and checkpoints. Check their
+own terms before reuse.
