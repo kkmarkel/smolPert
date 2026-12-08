@@ -179,7 +179,7 @@ version (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
 smolPert includes a modified [LatentAdditive implementation](src/smolpert/modelcore/models/latent_additive.py)
 from [PerturBench](https://github.com/altoslabs/perturbench/blob/4dd6a03c54ef348f6be6e46e21ea7f80eb2daaa2/src/perturbench/modelcore/models/latent_additive.py).
 The smolPert modifications include changes to the model configuration and
-perturbation embeddings (March 2026). The original license notice is retained.
+perturbation embeddings. The original license notice is retained.
 The [biolord](src/smolpert/modelcore/models/biolord.py) and
 [CPA](src/smolpert/modelcore/models/cpa.py) files retain their BSD-3-Clause
 copyright and license notices.
