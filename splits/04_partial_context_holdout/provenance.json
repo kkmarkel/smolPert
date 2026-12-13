@@ -1,18 +1,12 @@
 {
-  "status": "OWN_PROTOCOL_MATCHED_SPLIT_FROZEN",
-  "at": "2026-11-06T11:08:25.358774+03:00",
-  "dataset": "sciplex3_10umol_24h_hvg.h5ad",
-  "dataset_hash_before": "5ebe68e8fbf0ca046cd67d90daa6dc89828b43d1309cf41624af613b02bf224a",
-  "dataset_hash_after": "5ebe68e8fbf0ca046cd67d90daa6dc89828b43d1309cf41624af613b02bf224a",
+  "dataset_sha256": "5ebe68e8fbf0ca046cd67d90daa6dc89828b43d1309cf41624af613b02bf224a",
   "cells": 164230,
   "genes": 15000,
   "ordered_obs_sha256": "874a2530f6b15769825f4a9ff6e4d493f309b77d54910f4950a33e3138ea950b",
   "ordered_gene_sha256": "96e71c4608ac7114f08f446836dcfb7f640595fb3937bb37ad26cf4286af0596",
-  "ordered_gene_axis_matches_collaborator": true,
   "seed": 42,
   "fractions": {
     "task": "sciplex3_partial_cell_type_holdout",
-    "cache_name": "independent_partial_A549_10_10_80_seed42",
     "splitter_seed": 42,
     "covariate_keys": [
       "cell_type"
@@ -31,20 +25,6 @@
     "val": 16424,
     "test": 41262
   },
-  "draft_counts": {
-    "train": 106544,
-    "val": 16424,
-    "test": 41262
-  },
-  "draft_count_differences": {
-    "train": 0,
-    "val": 0,
-    "test": 0
-  },
-  "repeated_generation_identical": true,
-  "original_collaborator_split_available": false,
-  "author_confirmed_protocol_equivalence": true,
-  "exact_collaborator_cell_membership_claimed": false,
   "source_sha256": {
     "splitter": "2e0bf321346c9d65a4cf1c7d6bc8b9f377273de843b4f1cd516741961ade4d70",
     "metadata_reader": "ea798ff4c6647e469a1f82a04794fae7977223a6caf92641c55dac05a6b628ce"
@@ -52,6 +32,5 @@
   "versions": {
     "numpy": "2.5.3",
     "sklearn": "1.9.1"
-  },
-  "no_shared_split_cache_written": true
+  }
 }
