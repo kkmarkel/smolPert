@@ -1,0 +1,27 @@
+{
+  "dataset": {
+    "mtime_ns": 1785881789586355540,
+    "n_obs": 164230,
+    "n_vars": 15000,
+    "path": "sciplex3_10umol_24h_hvg.h5ad",
+    "size_bytes": 1339821310,
+    "var_names_hash": "b10c10d16f52e634f576935f19c1f64a34ef5562ed230eba18cb9fc3be20c7ea"
+  },
+  "format_version": 1,
+  "obs_keys": [
+    "cell_type",
+    "perturbation"
+  ],
+  "splitter_config": {
+    "covariate_keys": [
+      "cell_type",
+      "perturbation"
+    ],
+    "save": true,
+    "splitter_seed": 42,
+    "task": "random_stratified",
+    "train_control_fraction": 0.8,
+    "train_fraction": 0.8,
+    "val_fraction": 0.1
+  }
+}

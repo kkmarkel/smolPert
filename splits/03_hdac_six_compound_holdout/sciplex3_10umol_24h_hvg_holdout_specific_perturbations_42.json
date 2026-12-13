@@ -1,0 +1,35 @@
+{
+  "dataset": {
+    "mtime_ns": 1787737065982688428,
+    "n_obs": 164230,
+    "n_vars": 15000,
+    "path": "sciplex3_10umol_24h_hvg.h5ad",
+    "size_bytes": 1339821310,
+    "var_names_hash": "187091307954bfe406f4d6818306fc262b58b8a0764e9d8cb94ab0712775dadb"
+  },
+  "format_version": 1,
+  "obs_keys": [
+    "cell_type",
+    "perturbation",
+    "replicate",
+    "smiles"
+  ],
+  "splitter_config": {
+    "covariate_keys": [
+      "cell_type"
+    ],
+    "heldout_perturbations": [
+      "Panobinostat",
+      "Belinostat",
+      "Tacedinaline",
+      "Abexinostat",
+      "Entinostat",
+      "Givinostat"
+    ],
+    "save": true,
+    "splitter_seed": 42,
+    "task": "holdout_specific_perturbations",
+    "train_control_fraction": 0.8,
+    "val_fraction": 0.1
+  }
+}

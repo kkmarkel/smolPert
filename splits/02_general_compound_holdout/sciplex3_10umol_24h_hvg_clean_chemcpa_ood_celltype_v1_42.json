@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "mtime_ns": 1790609769336439354,
+    "n_obs": 164230,
+    "n_vars": 15000,
+    "path": "sciplex3_10umol_24h_hvg_clean.h5ad",
+    "size_bytes": 553185838,
+    "var_names_hash": "9efe78b47ebcba802c672d33e37767cf2f675c8842f416988b5ac91549042e08"
+  },
+  "format_version": 1,
+  "obs_keys": [
+    "cell_type",
+    "perturbation"
+  ],
+  "splitter_config": {
+    "cache_name": "chemcpa_ood_celltype_v1",
+    "control_test_fraction": 0.1,
+    "covariate_keys": [
+      "cell_type"
+    ],
+    "heldout_perturbations": [
+      "Dacinostat",
+      "CUDC-907",
+      "Givinostat",
+      "CUDC-101",
+      "Pirarubicin",
+      "Hesperadin",
+      "Tanespimycin",
+      "Trametinib",
+      "Raltitrexed"
+    ],
+    "save": true,
+    "splitter_seed": 42,
+    "stratify_controls_by_covariate": true,
+    "task": "holdout_specific_perturbations",
+    "train_control_fraction": 0.8,
+    "val_fraction": 0.1
+  }
+}

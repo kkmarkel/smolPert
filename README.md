@@ -86,6 +86,9 @@ train experiment=biolord_sciplex3
 ```
 
 ### Available Splits
+
+The frozen SciPlex3 splits from Supplementary Table S7 are in [splits/](splits/README.md).
+
 The following data splitter configurations are available in `src/smolpert/configs/data/splitter/`:
 
 | Config File | Task | Description |
