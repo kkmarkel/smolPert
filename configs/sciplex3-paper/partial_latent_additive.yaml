@@ -1,0 +1,170 @@
+# SciPlex3 benchmark configuration. File locations are supplied through environment variables.
+task_name: train
+train_run_name: LA_maccs_celltypes_42
+train: true
+test: true
+validation_response_evaluation: false
+ckpt_path: null
+seed: 42
+data:
+  transform:
+    conf:
+      _target_: smolpert.data.transforms.pipelines.SingleCellPipeline
+      _partial_: true
+      perturbation_encoding: maccs_fp
+      pert_emb_dim: 167
+    dependencies:
+      perturbation_uniques: perturbation_uniques
+      covariate_uniques: covariate_uniques
+      pert_smiles_map: pert_smiles_map
+  evaluation:
+    split_value_to_evaluate: null
+    max_control_cells_per_covariate: 1000
+    allow_unseen_perturbations: true
+    evaluation_pipelines:
+    - aggregation: average
+      metric: pearson
+      rank: true
+    - aggregation: average
+      metric: r2_score
+      rank: true
+    - aggregation: average
+      metric: mse
+      rank: true
+    - aggregation: average
+      metric: rmse
+      rank: true
+    - aggregation: average
+      metric: mae
+      rank: true
+    - aggregation: average
+      metric: cosine
+      rank: true
+    - aggregation: logfc
+      metric: pearson
+      rank: true
+    - aggregation: logfc
+      metric: r2_score
+      rank: true
+    - aggregation: logfc
+      metric: mse
+      rank: true
+    - aggregation: logfc
+      metric: rmse
+      rank: true
+    - aggregation: logfc
+      metric: mae
+      rank: true
+    - aggregation: logfc
+      metric: cosine
+      rank: true
+    deg_evaluation:
+      enabled: true
+      sample_key: replicate
+      groupby:
+      - cell_type
+      raw_counts_layer: counts
+      padj_threshold: 0.05
+      log2fc_threshold: 0.5
+      n_genes: 100
+      top_ns:
+      - 10
+      - 50
+      - 100
+      golden_truth_path: ${oc.env:SCIPLEX3_DEG_REFERENCE}
+    save_evaluation: true
+    save_dir: ${paths.output_dir}/evaluation/
+    chunk_size: 20
+    print_summary: true
+  _target_: smolpert.data.modules.AnnDataLitModule
+  datapath: ${oc.env:SCIPLEX3_H5AD}
+  perturbation_key: perturbation
+  perturbation_combination_delimiter: '|'
+  perturbation_control_value: control
+  smiles_key: null
+  covariate_keys:
+  - cell_type
+  batch_size: 4000
+  num_workers: 8
+  batch_sample: true
+  add_controls: true
+  use_counts: false
+  loading_mode: lazy
+  profile_loading: false
+  profile_loading_batches: 1
+  splitter:
+    task: sciplex3_partial_cell_type_holdout
+    cache_name: sciplex3_partial_cell_type_holdout_a549_10_10_80
+    splitter_seed: 42
+    covariate_keys:
+    - cell_type
+    target_cell_type: A549
+    target_test_fraction: 0.8
+    target_val_fraction: 0.5
+    other_train_fraction: 0.8
+    other_val_fraction: 0.1
+    train_control_fraction: 0.8
+    save: true
+    output_path: ${oc.env:SCIPLEX3_SPLIT_CACHE}
+    regenerate_on_mismatch: false
+model:
+  _target_: smolpert.modelcore.models.LatentAdditive
+  output_space: genes
+  lr: 6.72106935566634e-05
+  wd: 7.90200208844498e-09
+  n_layers: 3
+  encoder_width: 3072
+  latent_dim: 160
+  softplus_output: true
+  inject_covariates_encoder: true
+  inject_covariates_decoder: true
+  dropout: 0.1
+callbacks:
+  early_stopping:
+    _target_: lightning.pytorch.callbacks.EarlyStopping
+    monitor: val_loss
+    patience: 50
+  lr_monitor:
+    _target_: lightning.pytorch.callbacks.LearningRateMonitor
+    log_momentum: true
+    logging_interval: epoch
+  model_summary:
+    _target_: lightning.pytorch.callbacks.RichModelSummary
+    max_depth: -1
+  model_checkpoint:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    monitor: val_loss
+    dirpath: ${hydra:runtime.output_dir}/checkpoints
+  rich_progress_bar:
+    _target_: lightning.pytorch.callbacks.RichProgressBar
+logger:
+  tensorboard:
+    _target_: lightning.pytorch.loggers.TensorBoardLogger
+    save_dir: ${paths.output_dir}
+    name: tensorboard/
+    prefix: ''
+  csv:
+    _target_: lightning.pytorch.loggers.CSVLogger
+    save_dir: ${paths.output_dir}
+    name: csv/
+    prefix: ''
+trainer:
+  _target_: lightning.pytorch.trainer.Trainer
+  default_root_dir: ${paths.output_dir}
+  min_epochs: 5
+  max_epochs: 500
+  accelerator: gpu
+  devices: 1
+  precision: 16-mixed
+  check_val_every_n_epoch: 1
+  limit_train_batches: null
+  limit_val_batches: null
+  deterministic: false
+  log_every_n_steps: 10
+  plugins:
+  - _target_: smolpert.modelcore.checkpoint_io.AtomicLocalCheckpointIO
+paths:
+  data_dir: ${oc.env:SCIPLEX3_DATA_ROOT}
+  log_dir: ${oc.env:SCIPLEX3_OUTPUT,./outputs/sciplex3}
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
