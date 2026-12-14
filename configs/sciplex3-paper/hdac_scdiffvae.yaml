@@ -1,0 +1,216 @@
+# SciPlex3 benchmark configuration. File locations are supplied through environment variables.
+task_name: train
+train_run_name: run327_polina6_hdac_default_scdiffvae_v1_maccs_seed42
+train: true
+test: true
+validation_response_evaluation: false
+ckpt_path: null
+seed: 42
+data:
+  transform:
+    conf:
+      _target_: smolpert.data.transforms.pipelines.SingleCellPipeline
+      _partial_: true
+      perturbation_encoding: maccs_fp
+      pert_emb_dim: 167
+    dependencies:
+      perturbation_uniques: perturbation_uniques
+      covariate_uniques: covariate_uniques
+      pert_smiles_map: pert_smiles_map
+  evaluation:
+    split_value_to_evaluate: test
+    max_control_cells_per_covariate: 1000
+    allow_unseen_perturbations: true
+    evaluation_pipelines:
+    - aggregation: average
+      metric: pearson
+      rank: true
+      missing_conditions: error
+    - aggregation: average
+      metric: r2_score
+      rank: true
+      missing_conditions: error
+    - aggregation: average
+      metric: mse
+      rank: true
+      missing_conditions: error
+    - aggregation: average
+      metric: rmse
+      rank: true
+      missing_conditions: error
+    - aggregation: average
+      metric: mae
+      rank: true
+      missing_conditions: error
+    - aggregation: average
+      metric: cosine
+      rank: true
+      missing_conditions: error
+    - aggregation: logfc
+      metric: pearson
+      rank: true
+      missing_conditions: error
+    - aggregation: logfc
+      metric: r2_score
+      rank: true
+      missing_conditions: error
+    - aggregation: logfc
+      metric: mse
+      rank: true
+      missing_conditions: error
+    - aggregation: logfc
+      metric: rmse
+      rank: true
+      missing_conditions: error
+    - aggregation: logfc
+      metric: mae
+      rank: true
+      missing_conditions: error
+    - aggregation: logfc
+      metric: cosine
+      rank: true
+      missing_conditions: error
+    save_evaluation: true
+    save_dir: ${paths.output_dir}/evaluation/
+    chunk_size: 20
+    print_summary: true
+    deg_evaluation:
+      golden_truth_path: null
+      enabled: false
+      sample_key: replicate
+      groupby:
+      - cell_type
+      raw_counts_layer: counts
+      padj_threshold: 0.05
+      log2fc_threshold: 0.5
+      n_genes: 100
+      top_ns:
+      - 10
+      - 50
+      - 100
+  _target_: smolpert.data.modules.AnnDataLitModule
+  datapath: ${oc.env:SCIPLEX3_H5AD}
+  perturbation_key: perturbation
+  perturbation_combination_delimiter: '|'
+  perturbation_control_value: control
+  smiles_key: null
+  covariate_keys:
+  - cell_type
+  batch_size: 4000
+  num_workers: 8
+  batch_sample: true
+  add_controls: true
+  use_counts: false
+  loading_mode: lazy
+  profile_loading: false
+  profile_loading_batches: 1
+  splitter:
+    task: polina_six_hdac_frozen_v1
+    cache_name: polina_six_hdac_v1
+    output_path: ${oc.env:SCIPLEX3_SPLIT_CACHE}
+    save: true
+    splitter_seed: 42
+    covariate_keys:
+    - cell_type
+    heldout_perturbations:
+    - Panobinostat
+    - Belinostat
+    - Tacedinaline
+    - Abexinostat
+    - Entinostat
+    - Givinostat
+    train_control_fraction: 0.8
+    val_fraction: 0.1
+    regenerate_on_mismatch: false
+model:
+  _target_: smolpert.modelcore.models.scDiffVAEV1
+  output_space: genes
+  output_activation: softplus
+  lr: 6.72106935566634e-05
+  wd: 7.90200208844498e-09
+  reconstruction_loss: gaussian
+  encoder: VAE
+  use_attention: true
+  latent_combination: additive_sum
+  diffusion_enabled: true
+  diffusion_loss: epsilon
+  diffusion_model: mlp
+  lambda_kl: 1.0
+  lambda_diff: 1.0
+  library_size_mode: observed
+  latent_dim: 32
+  hidden_dims_enc:
+  - 1024
+  - 512
+  hidden_dims_dec:
+  - 512
+  - 1024
+  num_diffusion_steps: 4
+  diffusion_dropout: 0.1
+  attention_embed_dim: 128
+  num_heads: 4
+  drug_sparsity_weight: 0.0001
+  n_layers_pert_emb: 2
+  n_hidden_pert_emb: 128
+callbacks:
+  early_stopping:
+    _target_: smolpert.modelcore.training_callbacks.MinimumEpochEarlyStopping
+    monitor: val_loss
+    patience: 50
+    mode: min
+  lr_monitor:
+    _target_: lightning.pytorch.callbacks.LearningRateMonitor
+    log_momentum: true
+    logging_interval: epoch
+  model_summary:
+    _target_: lightning.pytorch.callbacks.RichModelSummary
+    max_depth: -1
+  model_checkpoint:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    monitor: val_loss
+    dirpath: ${hydra:runtime.output_dir}/checkpoints
+    mode: min
+    save_top_k: 1
+    save_last: false
+    save_weights_only: false
+  rich_progress_bar:
+    _target_: lightning.pytorch.callbacks.RichProgressBar
+  terminal_checkpoint:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    monitor: null
+    mode: min
+    filename: last
+    dirpath: ${hydra:runtime.output_dir}/checkpoints
+    save_top_k: 1
+    save_last: false
+    save_weights_only: false
+    enable_version_counter: false
+    save_on_train_epoch_end: true
+logger:
+  csv:
+    _target_: lightning.pytorch.loggers.CSVLogger
+    save_dir: ${paths.output_dir}
+    name: csv/
+    prefix: ''
+trainer:
+  _target_: lightning.pytorch.trainer.Trainer
+  default_root_dir: ${paths.output_dir}
+  min_epochs: 5
+  max_epochs: 500
+  accelerator: gpu
+  devices: 1
+  precision: 16-mixed
+  check_val_every_n_epoch: 1
+  limit_train_batches: null
+  limit_val_batches: null
+  deterministic: false
+  log_every_n_steps: 10
+  plugins:
+  - _target_: smolpert.modelcore.checkpoint_io.AtomicLocalCheckpointIO
+  enable_checkpointing: true
+paths:
+  data_dir: ${oc.env:SCIPLEX3_DATA_ROOT}
+  log_dir: ${oc.env:SCIPLEX3_OUTPUT,./outputs/sciplex3}
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
+metrics_to_optimize: null
