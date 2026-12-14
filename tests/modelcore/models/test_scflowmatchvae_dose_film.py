@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 import torch
+import torch.nn.functional as F
 
 from smolpert.data.types import Batch
 from smolpert.modelcore.models.scflowmatchvae import scFlowMatchVAE
@@ -95,6 +96,36 @@ def test_all_model_entrypoints_share_dose_conditioning():
     )
     torch.testing.assert_close(expected, actual)
     assert torch.isfinite(model.compute_loss(model.forward(batch))["loss"])
+
+
+def test_dose_film_keeps_gene_space_softplus_default():
+    model = make_model(dose_film=True)
+    final_layer = model.vae.decoder_mlp[-1]
+    with torch.no_grad():
+        final_layer.weight.zero_()
+        final_layer.bias.fill_(-2.0)
+    batch = Batch(
+        gene_expression=torch.ones(2, 5),
+        perturbations=torch.ones(2, 167),
+        covariates={"cell_type": torch.ones(2, 1)},
+        controls=torch.ones(2, 5),
+        doses_nm=torch.tensor([50.0, 500.0]),
+    )
+    outputs = [
+        model.forward(batch)["recon_x"],
+        model.predict(batch),
+        model.predict_perturbation(
+            batch.gene_expression,
+            batch.covariates["cell_type"],
+            batch.perturbations,
+            doses_nm=batch.doses_nm,
+        ),
+    ]
+    expected = F.softplus(torch.full((2, 5), -2.0))
+
+    assert model.output_activation == "softplus"
+    for output in outputs:
+        torch.testing.assert_close(output, expected)
 
 
 @pytest.mark.parametrize(

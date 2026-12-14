@@ -26,6 +26,7 @@ REQUIRED_MODEL_KEYS = {
     "flow_solver",
     "flow_start",
     "flow_noise_scale",
+    "output_activation",
 }
 REQUIRED_MODEL_DEFAULTS = {
     "reconstruction_loss": "gaussian",
@@ -35,6 +36,7 @@ REQUIRED_MODEL_DEFAULTS = {
     "flow_solver": "heun",
     "flow_start": "gaussian",
     "flow_noise_scale": "1.0",
+    "output_activation": "auto",
 }
 STALE_MODEL_KEYS = {
     "adv_weight",

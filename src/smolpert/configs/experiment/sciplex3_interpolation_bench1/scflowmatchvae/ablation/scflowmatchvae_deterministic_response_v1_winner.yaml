@@ -23,6 +23,7 @@ data:
 model:
   _target_: smolpert.modelcore.models.scFlowMatchVAE
   output_space: genes
+  output_activation: identity
   lr: 0.0002481833584822777
   wd: 8.05641468429701e-06
   reconstruction_loss: gaussian

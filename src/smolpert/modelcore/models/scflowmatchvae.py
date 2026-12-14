@@ -313,6 +313,7 @@ class scFlowMatchVAE(PerturbationModel):
         dose_film: bool = False,
         dose_film_hidden_dim: int = 32,
         dose_reference_nm: float = 1.0,
+        output_activation: Literal["auto", "identity", "softplus"] = "auto",
     ):
         super().__init__(
             datamodule=datamodule,
@@ -335,6 +336,12 @@ class scFlowMatchVAE(PerturbationModel):
             reconstruction_loss,
             output_space,
         )
+        self.output_activation = self._resolve_output_activation(
+            output_activation,
+            output_space,
+            self.active_reconstruction_loss,
+        )
+        self.hparams.output_activation = self.output_activation
         self.encoder = encoder
         self._validate_encoder(encoder)
         self.lambda_kl = lambda_kl
@@ -349,13 +356,14 @@ class scFlowMatchVAE(PerturbationModel):
         log.info(
             "scFlowMatchVAE active modes: active_reconstruction_loss=%s, "
             "encoder=%s, flow_solver=%s, flow_start=%s, num_flow_steps=%s, "
-            "library_size_mode=%s",
+            "library_size_mode=%s, output_activation=%s",
             self.active_reconstruction_loss,
             self.encoder,
             self.flow_solver,
             self.flow_start,
             self.num_flow_steps,
             self.library_size_mode,
+            self.output_activation,
         )
 
         self.pert_network = MLP(
@@ -443,6 +451,18 @@ class scFlowMatchVAE(PerturbationModel):
             raise ValueError(
                 "Checkpoint dose-FiLM contract does not match the runtime data/model"
             )
+        hyperparameters = checkpoint.get("hyper_parameters", {})
+        stored_activation = hyperparameters.get("output_activation")
+        self.output_activation = (
+            "identity"
+            if stored_activation is None
+            else self._resolve_output_activation(
+                stored_activation,
+                self.output_space,
+                self.active_reconstruction_loss,
+            )
+        )
+        self.hparams.output_activation = self.output_activation
         super().on_load_checkpoint(checkpoint)
 
     @staticmethod
@@ -473,6 +493,40 @@ class scFlowMatchVAE(PerturbationModel):
         if library_size_mode not in {"observed", "learned"}:
             raise ValueError("library_size_mode must be one of 'observed' or 'learned'")
         return library_size_mode
+
+    @staticmethod
+    def _resolve_output_activation(
+        output_activation: Literal["auto", "identity", "softplus"],
+        output_space: str,
+        reconstruction_loss: str,
+    ) -> Literal["identity", "softplus"]:
+        if output_activation not in {"auto", "identity", "softplus"}:
+            raise ValueError(
+                "output_activation must be one of 'auto', 'identity', or 'softplus'"
+            )
+        if output_activation == "auto":
+            return (
+                "softplus"
+                if output_space == "genes" and reconstruction_loss in {"gaussian", "mse"}
+                else "identity"
+            )
+        if output_activation == "softplus" and (
+            output_space != "genes" or reconstruction_loss not in {"gaussian", "mse"}
+        ):
+            raise ValueError(
+                "output_activation='softplus' requires output_space='genes' and "
+                "reconstruction_loss='gaussian' or 'mse'"
+            )
+        return output_activation
+
+    def _decode_output(
+        self,
+        vae: ConditionalFlowMatchingVAECore,
+        z: torch.Tensor,
+        cond: torch.Tensor,
+    ) -> torch.Tensor:
+        expression = vae.decode(z, cond)
+        return F.softplus(expression) if self.output_activation == "softplus" else expression
 
     @staticmethod
     def _validate_encoder(encoder: str) -> None:
@@ -796,7 +850,7 @@ class scFlowMatchVAE(PerturbationModel):
         delta_target = z_tgt - z_ctrl
         delta_hat = vae.integrate_effect(z_ctrl, cond)
         z_pred = z_ctrl + delta_hat
-        recon_x = vae.decode(z_pred, cond)
+        recon_x = self._decode_output(vae, z_pred, cond)
 
         outputs = {
             "recon_x": recon_x,
@@ -942,7 +996,7 @@ class scFlowMatchVAE(PerturbationModel):
             z_ctrl, _, _ = self._encode_latent(vae, x_control, cell_type_emb)
             delta_hat = vae.integrate_effect(z_ctrl, cond)
             z_pred = z_ctrl + delta_hat
-            return vae.decode(z_pred, cond)
+            return self._decode_output(vae, z_pred, cond)
 
     def _build_condition_from_raw_inputs(
         self,
@@ -990,4 +1044,4 @@ class scFlowMatchVAE(PerturbationModel):
             z_ctrl, _, _ = self._encode_latent(vae, x, covariates)
             delta_hat = vae.integrate_effect(z_ctrl, cond)
             z_pred = z_ctrl + delta_hat
-            return vae.decode(z_pred, cond)
+            return self._decode_output(vae, z_pred, cond)
