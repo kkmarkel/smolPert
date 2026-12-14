@@ -4,7 +4,7 @@ Use the [Hydra configurations](../configs/sciplex3-paper/) to launch five model 
 
 ## Requirements
 
-Install smolPert using the [installation instructions](../README.md#installation). Use a CUDA-capable device and revision `1472de8873c2fdcc0f19a923c117f91e4f8cbf6e`.
+Use the latest commit on the `main` branch of this repository. Install smolPert from that checkout using the [installation instructions](../README.md#installation). Use a CUDA-capable device.
 
 Use the same prepared SciPlex3 10 µM, 24-hour file (`sciplex3_10umol_24h_hvg.h5ad`) for all four benchmarks. Each benchmark uses its own split. Keep the H5AD filename and verify the [observation and gene order](../splits/04_partial_context_holdout/provenance.json) before applying the [split files](../splits/README.md). Each runtime cache needs both the split arrays and a native JSON sidecar for the local dataset path and runtime. Use the corresponding differentially expressed gene (DEG) reference for jobs that calculate DEG metrics. The prepared H5AD, native caches, and DEG references are not included with these configurations.
 
