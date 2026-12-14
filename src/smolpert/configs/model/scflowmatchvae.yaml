@@ -7,6 +7,7 @@ wd: 1.0e-08
 
 ## Model params
 reconstruction_loss: gaussian
+output_activation: auto
 encoder: VAE
 lambda_kl: 1.0
 lambda_flow: 1.0

@@ -19,6 +19,7 @@ data: {batch_size: 4000, add_controls: true, num_workers: 0}
 model:
   _target_: smolpert.modelcore.models.scFlowMatchVAE
   output_space: genes
+  output_activation: identity
   lr: 0.0002726548954094921
   wd: 1.5049885720818215e-05
   reconstruction_loss: gaussian

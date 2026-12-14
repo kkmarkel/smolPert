@@ -25,6 +25,7 @@ data:
     regenerate_on_mismatch: false
 
 model:
+  output_activation: identity
   lr: 0.0004564758608243367
   wd: 4.121505665696229e-06
   latent_dim: 64
