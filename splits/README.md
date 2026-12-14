@@ -1,6 +1,6 @@
 # SciPlex3 manuscript splits
 
-These four seed-42 split files correspond to Supplementary Table S7. Each `.npz`
+These four seed-42 split files correspond to Supplementary Table S11. Each `.npz`
 contains three arrays of zero-based observation positions (`train`, `val`, `test`).
 The counts include controls. No expression matrices or cell identifiers are included.
 
